@@ -1,5 +1,7 @@
 # G-Codes
 
+The arduino file seems to be the most up-to-date list of these codes https://github.com/repetier/Repetier-Firmware/blob/master/src/ArduinoAVR/Repetier/Repetier.ino
+This page needs to be updated or removed.
 
 Implemented Codes
 
