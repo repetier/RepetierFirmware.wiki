@@ -27,11 +27,12 @@ What you see is the lookup table for an EPCOS G550 thermistor. The table consist
 
 Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. 
 
-Example:  Lets look at 100°C. We get a factor 0.063688, so:
-R<sub>100</sub> = 100000 * 0.063688 = 6368.8. 
-In this example, R1 is not present and R2 = 4,7K
-U100 = 4093 * 6368.8/(6368.8+4700) = 2355
-2355= 4*588.76
+Example:<br/>
+Lets look at 100°C. We get a factor 0.063688, so:<br/><br/>
+R<sub>100</sub> = 100000 * 0.063688 = 6368.8<br/>
+In this example, R1 is not present and R2 = 4,7K<br/>
+U100 = 4093 * 6368.8/(6368.8+4700) = 2355<br/>
+2355= 4*588.76<br/>
 
 Compute the values and enter them into one of the user definable thermistor lookup tables in Configuration.h. The order matters - start with the highest temperature. You can leave the first value for safety.
 
