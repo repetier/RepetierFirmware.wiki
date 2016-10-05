@@ -26,7 +26,7 @@ For those with little C experiance: The define must be in one line, which isn't 
 Format:<br/>
 (ADC value of resistance, Temperature in Celsius * 8)<br/>
 
-What you see is the lookup table for an EPCOS G550 thermistor. The table consists of two columns. The first is the voltage reading and the second is the temperature. In the table, you see that the readings are multiplied with 4 the temperature is multiplied by 8. I've taken this format, because most firmwares use a reading range from 0-1023 and full integer values for temperatures. In those firmware, remove the "*4" from the table for the correct values.  Repetier-Firmware uses a higher resolution for input and temperature and these factors convert old tables you may have into the needed value range for Repetier-Firmware. If you don't have a matching table, you have to compute one.
+What you see is the lookup table for an EPCOS G550 thermistor. The table consists of two columns. The first is the voltage reading and the second is the temperature. In the table, you see that the readings are multiplied with 4 the temperature is multiplied by 8. I've taken this format, because most firmwares use a reading range from 0-1023 and full integer values for temperatures. Repetier-Firmware uses a higher resolution for input and temperature and these factors convert old tables you may have into the needed value range for Repetier-Firmware. If you don't have a matching table, you have to compute one.
 
 Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. 
 
