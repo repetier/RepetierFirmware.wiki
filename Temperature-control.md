@@ -40,7 +40,7 @@ R2 = 4700 ohms (fixed value on controller)<br/><br/>
 
 ADC<sub>100</sub> = (4093 * R<sub>100</sub>) / (R<sub>100</sub> + R2)<br/>
 ADC<sub>100</sub> = (4093 * 6369) / (6369 + 4700) = 2355<br/>
-ADC<sub>100</sub> = 2355 =  588 * 4 (rounded down) <br/><br/>
+ADC<sub>100</sub> = 2355 =  588 * 4 (rounded integer value) <br/><br/>
 
 The data was entered as "{588 * 4, 100 * 8}" on the table above. <br/>
 Entering the value as "{2355, 800}" is also acceptable. <br/><br/>
