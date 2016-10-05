@@ -28,8 +28,7 @@ What you see is the lookup table for an EPCOS G550 thermistor. The table consist
 Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. 
 
 Example:<br/>
-Lets look at 100°C. We get a factor 0.063383, so:<br/>
-[Epcos G550 spec](https://en.tdk.eu/inf/50/db/ntc_13/NTC_Glass_enc_sensors_G550_G1550.pdf)
+Lets look at 100°C. We get a factor 0.063383, so:  [Epcos G550 spec](https://en.tdk.eu/inf/50/db/ntc_13/NTC_Glass_enc_sensors_G550_G1550.pdf)<br/>
 (In this example, R1 is not present; R2 = 4,7K; 4093 = value range from 0 to 4092)<br/>
 
 R<sub>100</sub> = 100000 * 0.063383 = 6338.3<br/>
