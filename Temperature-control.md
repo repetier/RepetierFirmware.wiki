@@ -33,7 +33,7 @@ Looking into the datasheet gives characteristic curve 8404 for this thermistor. 
 Example:<br/>
 Lets look at 100°C for EPCOS 8404 data table. We have a value of 6369 ohms nominal resistance  ([EPCOS G550 spec](http://www.datasheetarchive.com/dlmain/584155dc1d880e5bc29e6dc69e8edc48b45187/M/B57560G0104)):<br/><br/>
 (In this example, R1 is not present; R2 = 4,7K)<br/>
-(4093 = ADC value range from 0 to 4092)<br/>
+(4093 = ADC value range from 0 to 4092.  See above, 3 of the 4095 range values are reserved)<br/>
 
 R<sub>100</sub> = 6369 ohms (from table)<br/>
 R2 = 4700 ohms (fixed value on controller)<br/><br/>
