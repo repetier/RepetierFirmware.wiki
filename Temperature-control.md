@@ -17,13 +17,13 @@ After knowing how to convert a temperature into a voltage, how do we get this in
 For a better understanding, lets have a look at one of these tables:
 
 `#define USER_THERMISTORTABLE0  {\`<br/>
-`  {1*4,864*8},{21*4,300*8},{25*4,290*8},{29*4,280*8},{33*4,270*8},{39*4,260*8},{46*4,250*8},{54*4,240*8},{64*4,230*8},{75*4,220*8},\`<br/>
-`  {90*4,210*8},{107*4,200*8},{128*4,190*8},{154*4,180*8},{184*4,170*8},{221*4,160*8},{265*4,150*8},{316*4,140*8},{375*4,130*8},\`<br/>
-`  {441*4,120*8},{513*4,110*8},{588*4,100*8},{734*4,80*8},{856*4,60*8},{938*4,40*8},{986*4,20*8},{1008*4,0*8},{1018*4,-20*8}	}`
+`  {1*4,864},{21*4,300},{25*4,290},{29*4,280},{33*4,270},{39*4,260},{46*4,250},{54*4,240},{64*4,230},{75*4,220},\`<br/>
+`  {90*4,210},{107*4,200},{128*4,190},{154*4,180},{184*4,170},{221*4,160},{265*4,150},{316*4,140},{375*4,130},\`<br/>
+`  {441*4,120},{513*4,110},{588*4,100},{734*4,80},{856*4,60},{938*4,40},{986*4,20},{1008*4,0},{1018*4,-20}	}`
 
 For those with little C experiance: The define must be in one line, which isn't very readable. So to break it into different lines, append a backslash at the end of the line, to indicate that the line continues in the following line.
 
-What you see is the lookup table for an EPCOS G550 thermistor. The table consists of two columns. The first is the voltage reading and the second is the temperature. In the table, you see that the readings are multiplied with 4 and the temperatures with 8. I've taken this format, because most firmwares use a reading range from 0-1023 and full integer values for temperatures. Repetier-Firmware uses a higher resolution for input and temperature and these factors convert old tables you may have into the needed value range for Repetier-Firmware. If you don't have a matching table, you have to compute one.
+What you see is the lookup table for an EPCOS G550 thermistor. The table consists of two columns. The first is the voltage reading and the second is the temperature. In the table, you see that the readings are multiplied with 4. I've taken this format, because most firmwares use a reading range from 0-1023 and full integer values for temperatures. In those firmware, remove the "* 4" from the table for the correct values.  Repetier-Firmware uses a higher resolution for input and temperature and these factors convert old tables you may have into the needed value range for Repetier-Firmware. If you don't have a matching table, you have to compute one.
 
 Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. 
 
