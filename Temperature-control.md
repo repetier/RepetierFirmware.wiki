@@ -40,7 +40,8 @@ R2 = 4700 ohms (fixed value on controller)<br/><br/>
 
 U<sub>100</sub> = (4093 * R<sub>100</sub>) / (R<sub>100</sub> + R2)<br/>
 U<sub>100</sub> = (4093 * 6369) / (6369 + 4700) = 2355<br/>
-U<sub>100</sub> = 2355 = 4 * 588 (rounded down) <br/>
+U<sub>100</sub> = 2355 = 4 * 588 (rounded down) <br/><br/>
+
 The data was entered as "{588 * 4, 100}" on the table above. <br/>
 Entering the value as "{2355, 100}" is also acceptable. <br/><br/>
 
