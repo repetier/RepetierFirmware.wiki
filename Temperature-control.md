@@ -29,11 +29,11 @@ Looking into the datasheet gives characteristic curve 8404 for this thermistor. 
 
 Example:<br/>
 Lets look at 100°C. We get a factor 0.063688, so:<br/>
-(In this example, R1 is not present; R2 = 4,7K; 4093 = value range from 0 to 4092)<br/><br/>
+(In this example, R1 is not present; R2 = 4,7K; 4093 = value range from 0 to 4092)<br/>
 
 R<sub>100</sub> = 100000 * 0.063688 = 6368.8<br/>
 U<sub>100</sub> = 4093 * 6368.8 / (6368.8 + 4700) = 2355<br/>
-U<sub>100</sub> = 2355 = 4 * 588.76<br/>
+U<sub>100</sub> = 2355 = 4 * 588.76<br/><br/>
 
 Compute the values and enter them into one of the user definable thermistor lookup tables in Configuration.h. The order matters - start with the highest temperature. You can leave the first value for safety.
 
