@@ -37,14 +37,14 @@ Lets look at 100°C for EPCOS 8404 data table. We have a value of 6369 ohms nomi
 
 R<sub>100</sub> = 6369 ohms (from the spec table or calculated by the R<sub>T</sub>/R<sub>25</sub> factor)<br/>
 R2 = 4700 ohms (fixed value on controller)<br/>
-ADC<sub>range</sub> = 4093 (ADC value range from 0 to 4092.  See above, three of the 0 to 4095 range values are reserved)<br/><br/>
+ADC<sub>range</sub> = 4093 (ADC value range from 0 to 4092.  See above, three of the 0 to 4095 range values are reserved)<br/>
 
 ADC<sub>100</sub> = ADC<sub>range</sub> * ((R<sub>100</sub>) / (R<sub>100</sub> + R2))<br/>
 ADC<sub>100</sub> = 4093 * (6369 / (6369 + 4700)) = 2355<br/>
-ADC<sub>100</sub> = 2355 =  588 * 4 (rounded integer value) <br/><br/>
+ADC<sub>100</sub> = 2355 =  588 * 4 (rounded integer value) <br/>
 
 The data was entered as "{588 * 4, 100 * 8}" on the table above. <br/>
-Entering the value as "{2355, 800}" is also acceptable. <br/><br/>
+Entering the value as "{2355, 800}" is also acceptable. <br/>
 
 Compute the values and enter them into one of the user definable thermistor lookup tables in Configuration.h. The order matters - start with the highest temperature. You can leave the first value for safety.
 
