@@ -33,11 +33,11 @@ Looking into the datasheet gives characteristic curve 8404 for this thermistor. 
 Example:<br/>
 Lets look at 100°C for EPCOS 8404 data table. We have a value of 6369 ohms nominal resistance  ([EPCOS G550 spec](http://www.datasheetarchive.com/dlmain/584155dc1d880e5bc29e6dc69e8edc48b45187/M/B57560G0104)):<br/><br/>
 (In this example, R1 is not present; R2 = 4,7K)<br/>
-(If the table shows a R<sub>T</sub>/R<sub>25</sub> factor value instead, multiply the R<sub>T</sub>/R<sub>25</sub> factor with the resistance value at 25C to get the resistance.  IE:  0.06369 * 100000 = 6369 for a 100K resistor)
+(If the table shows a R<sub>T</sub>/R<sub>25</sub> factor value instead, multiply the R<sub>T</sub>/R<sub>25</sub> factor with the resistance value at 25C to get the resistance.  IE:  0.06369 * 100000 = 6369 for a 100K resistor)<br/><br/>
 
 R<sub>100</sub> = 6369 ohms (from the spec table or calculated by the R<sub>T</sub>/R<sub>25</sub> factor)<br/>
 R2 = 4700 ohms (fixed value on controller)<br/><br/>
-ADC<sub>range</sub> = 4093 (ADC value range from 0 to 4092.  See above, three of the 0 to 4095 range values are reserved)<br/>)
+ADC<sub>range</sub> = 4093 (ADC value range from 0 to 4092.  See above, three of the 0 to 4095 range values are reserved)<br/>
 
 ADC<sub>100</sub> = ADC<sub>range</sub> * ((R<sub>100</sub>) / (R<sub>100</sub> + R2))<br/>
 ADC<sub>100</sub> = 4093 * (6369 / (6369 + 4700)) = 2355<br/>
