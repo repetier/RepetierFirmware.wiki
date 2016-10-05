@@ -23,7 +23,7 @@ For a better understanding, lets have a look at one of these tables:
 
 For those with little C experiance: The define must be in one line, which isn't very readable. So to break it into different lines, append a backslash at the end of the line, to indicate that the line continues in the following line.
 
-What you see is the lookup table for an EPCOS G550 thermistor. The table consists of two columns. The first is the voltage reading and the second is the temperature. In the table, you see that the readings are multiplied with 4. I've taken this format, because most firmwares use a reading range from 0-1023 and full integer values for temperatures. In those firmware, remove the "* 4" from the table for the correct values.  Repetier-Firmware uses a higher resolution for input and temperature and these factors convert old tables you may have into the needed value range for Repetier-Firmware. If you don't have a matching table, you have to compute one.
+What you see is the lookup table for an EPCOS G550 thermistor. The table consists of two columns. The first is the voltage reading and the second is the temperature. In the table, you see that the readings are multiplied with 4. I've taken this format, because most firmwares use a reading range from 0-1023 and full integer values for temperatures. In those firmware, remove the "*4" from the table for the correct values.  Repetier-Firmware uses a higher resolution for input and temperature and these factors convert old tables you may have into the needed value range for Repetier-Firmware. If you don't have a matching table, you have to compute one.
 
 Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. 
 
@@ -38,7 +38,7 @@ R2 = 4700 ohms (fixed value on controller)<br/><br/>
 U<sub>100</sub> = (4093 * R<sub>100</sub>) / (R<sub>100</sub> + R2)<br/>
 U<sub>100</sub> = (4093 * 6369) / (6369 + 4700) = 2355<br/>
 U<sub>100</sub> = 2355 = 4 * 588 (rounded down) <br/>
-The data was entered as "{588 * 4, 100 * 8}" on the table above. <br/><br/>
+The data was entered as "{588 * 4, 100}" on the table above. <br/><br/>
 
 Compute the values and enter them into one of the user definable thermistor lookup tables in Configuration.h. The order matters - start with the highest temperature. You can leave the first value for safety.
 
