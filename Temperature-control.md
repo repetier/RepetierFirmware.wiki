@@ -19,7 +19,7 @@ For a better understanding, lets have a look at one of these tables:
 `#define USER_THERMISTORTABLE0  {\`<br/>
 `  {1*4,864*8},{21*4,300*8},{25*4,290*8},{29*4,280*8},{33*4,270*8},{39*4,260*8},{46*4,250*8},{54*4,240*8},{64*4,230*8},{75*4,220*8},\`<br/>
 `  {90*4,210*8},{107*4,200*8},{128*4,190*8},{154*4,180*8},{184*4,170*8},{221*4,160*8},{265*4,150*8},{316*4,140*8},{375*4,130*8},\`<br/>
-`  {441*4,120*8},{513*4,110*8},{588*4,100*8},{734*4,80*8},{856*4,60*8},{938*4,40*8},{986*4,20*8},{1008*4,0*8},{1018*4,-20*8}	}`
+`  {441*4,120*8},{513*4,110*8},</bold>{588*4,100*8}</bold>,{734*4,80*8},{856*4,60*8},{938*4,40*8},{986*4,20*8},{1008*4,0*8},{1018*4,-20*8}	}`
 
 For those with little C experiance: The define must be in one line, which isn't very readable. So to break it into different lines, append a backslash at the end of the line, to indicate that the line continues in the following line.
 
@@ -28,12 +28,12 @@ What you see is the lookup table for an EPCOS G550 thermistor. The table consist
 Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. 
 
 Example:<br/>
-Lets look at 100°C. We get a factor 0.063383 ([Epcos G550 spec](https://en.tdk.eu/inf/50/db/ntc_13/NTC_Glass_enc_sensors_G550_G1550.pdf)), so:  <br/>
+Lets look at 100°C for EPCOS 8404 data table. We get a factor 6369 ohms nominal resistance  ([EPCOS G550 spec](http://www.datasheetarchive.com/dlmain/584155dc1d880e5bc29e6dc69e8edc48b45187/M/B57560G0104)), so:  <br/>
 (In this example, R1 is not present; R2 = 4,7K; 4093 = value range from 0 to 4092)<br/>
 
-R<sub>100</sub> = 100000 * 0.063383 = 6338.3<br/>
-U<sub>100</sub> = 4093 * 6338.3 / (6338.3 + 4700) = 2350.24<br/>
-U<sub>100</sub> = 2350.24 = 4 * 588 (rounded up) <br/><br/>
+R<sub>100</sub> = 6369 ohms <br/>
+U<sub>100</sub> = (4093 * 6369) / (6369 + 4700) = 2355<br/>
+U<sub>100</sub> = 2355 = 4 * 588.8 <br/><br/>
 
 Compute the values and enter them into one of the user definable thermistor lookup tables in Configuration.h. The order matters - start with the highest temperature. You can leave the first value for safety.
 
