@@ -33,7 +33,8 @@ Lets look at 100°C for EPCOS 8404 data table. We get a factor 6369 ohms nominal
 
 R<sub>100</sub> = 6369 ohms <br/>
 U<sub>100</sub> = (4093 * 6369) / (6369 + 4700) = 2355<br/>
-U<sub>100</sub> = 2355 = 4 * 588.8 <br/><br/>
+U<sub>100</sub> = 2355 = 4 * 588 (rounded down) <br/>
+The data was entered as "{588*4,100*8}" on the table above. <br/><br/>
 
 Compute the values and enter them into one of the user definable thermistor lookup tables in Configuration.h. The order matters - start with the highest temperature. You can leave the first value for safety.
 
