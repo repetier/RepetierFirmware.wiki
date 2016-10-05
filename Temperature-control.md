@@ -39,8 +39,8 @@ Lets look at 100°C for EPCOS 8404 data table. We have a value of 6369 ohms nomi
 R<sub>100</sub> = 6369 ohms (from the spec table or calculated by the R<sub>T</sub>/R<sub>25</sub> factor)<br/>
 R2 = 4700 ohms (fixed value on controller)<br/><br/>
 
-ADC<sub>100</sub> = (4093 * R<sub>100</sub>) / (R<sub>100</sub> + R2)<br/>
-ADC<sub>100</sub> = (4093 * 6369) / (6369 + 4700) = 2355<br/>
+ADC<sub>100</sub> = 4093 * ((R<sub>100</sub>) / (R<sub>100</sub> + R2))<br/>
+ADC<sub>100</sub> = 4093 * (6369 / (6369 + 4700)) = 2355<br/>
 ADC<sub>100</sub> = 2355 =  588 * 4 (rounded integer value) <br/><br/>
 
 The data was entered as "{588 * 4, 100 * 8}" on the table above. <br/>
