@@ -25,8 +25,13 @@ For those with little C experiance: The define must be in one line, which isn't 
 
 What you see is the lookup table for an EPCOS G550 thermistor. The table consists of two columns. The first is the voltage reading and the second is the temperature. In the table, you see that the readings are multiplied with 4 and the temperatures with 8. I've taken this format, because most firmwares use a reading range from 0-1023 and full integer values for temperatures. Repetier-Firmware uses a higher resolution for input and temperature and these factors convert old tables you may have into the needed value range for Repetier-Firmware. If you don't have a matching table, you have to compute one.
 
-Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. Lets look at 100°C. We get a factor 0.063688, so R<sub>100</sub> = 100000*0.063688 = 6368.8. In this example I take R1 not present and R2 = 4,7K.
-U100 = 4093*6368.8/(6368.8+4700) = 2355 = 4*588.76
+Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. 
+
+Example:  Lets look at 100°C. We get a factor 0.063688, so:
+R<sub>100</sub> = 100000 * 0.063688 = 6368.8. 
+In this example, R1 is not present and R2 = 4,7K
+U100 = 4093 * 6368.8/(6368.8+4700) = 2355
+2355= 4*588.76
 
 Compute the values and enter them into one of the user definable thermistor lookup tables in Configuration.h. The order matters - start with the highest temperature. You can leave the first value for safety.
 
