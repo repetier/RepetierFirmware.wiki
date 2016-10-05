@@ -33,7 +33,7 @@ Lets look at 100°C for EPCOS 8404 data table. We have a value of 6369 ohms nomi
 (4093 = ADC value range from 0 to 4092)<br/>
 
 R<sub>100</sub> = 6369 ohms <br/>
-U<sub>100</sub> = 4093 * R<sub>100</sub> / (R<sub>100</sub> + R2)<br/>
+U<sub>100</sub> = (4093 * R<sub>100</sub>) / (R<sub>100</sub> + R2)<br/>
 U<sub>100</sub> = (4093 * 6369) / (6369 + 4700) = 2355<br/>
 U<sub>100</sub> = 2355 = 4 * 588 (rounded down) <br/>
 The data was entered as "{588 * 4, 100 * 8}" on the table above. <br/><br/>
