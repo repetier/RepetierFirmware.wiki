@@ -19,7 +19,7 @@ For a better understanding, lets have a look at one of these tables:
 `#define USER_THERMISTORTABLE0  {\`<br/>
 `  {1*4,864*8},{21*4,300*8},{25*4,290*8},{29*4,280*8},{33*4,270*8},{39*4,260*8},{46*4,250*8},{54*4,240*8},{64*4,230*8},{75*4,220*8},\`<br/>
 `  {90*4,210*8},{107*4,200*8},{128*4,190*8},{154*4,180*8},{184*4,170*8},{221*4,160*8},{265*4,150*8},{316*4,140*8},{375*4,130*8},\`<br/>
-`  {441*4,120*8},{513*4,110*8},{588*4,100*8},{734*4,80*8},{856*4,60*8},{938*4,40*8},{986*4,20*8},{1008*4,0*8},{1018*4,-20*8}	}`
+`  {441*4,120*8},{513*4,110*8},**{588*4,100*8}**,{734*4,80*8},{856*4,60*8},{938*4,40*8},{986*4,20*8},{1008*4,0*8},{1018*4,-20*8}	}`
 
 For those with little C experiance: The define must be in one line, which isn't very readable. So to break it into different lines, append a backslash at the end of the line, to indicate that the line continues in the following line.
 
@@ -30,15 +30,19 @@ What you see is the lookup table for an EPCOS G550 thermistor. The table consist
 
 Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. 
 
-Example:<br/>
+**Example:**<br/>
 Lets look at 100°C for EPCOS 8404 data table. We have a value of 6369 ohms nominal resistance  ([EPCOS G550 spec](http://www.datasheetarchive.com/dlmain/584155dc1d880e5bc29e6dc69e8edc48b45187/M/B57560G0104)):<br/><br/>
 (In this example, R1 is not present; R2 = 4,7K)<br/>
 (If the table shows a R<sub>T</sub>/R<sub>25</sub> factor value instead, multiply the R<sub>T</sub>/R<sub>25</sub> factor with the resistance value at 25C to get the resistance.  IE:  0.06369 * 100000 = 6369 for a 100K resistor)<br/>
 
+
+**Values:**<br/>
 R<sub>100</sub> = 6369 ohms (from the spec table or calculated by the R<sub>T</sub>/R<sub>25</sub> factor)<br/>
 R2 = 4700 ohms (fixed value on controller)<br/>
 ADC<sub>range</sub> = 4093 (ADC value range from 0 to 4092.  See above, three of the 0 to 4095 range values are reserved)<br/>
 
+
+**Calculations:**<br/>
 ADC<sub>100</sub> = ADC<sub>range</sub> * ((R<sub>100</sub>) / (R<sub>100</sub> + R2))<br/>
 ADC<sub>100</sub> = 4093 * (6369 / (6369 + 4700)) = 2355<br/>
 ADC<sub>100</sub> = 2355 =  588 * 4 (rounded integer value) <br/>
