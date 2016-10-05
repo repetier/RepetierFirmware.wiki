@@ -28,12 +28,11 @@ What you see is the lookup table for an EPCOS G550 thermistor. The table consist
 Looking into the datasheet gives characteristic curve 8404 for this thermistor. A look into the table shows temperatures and a factor R<sub>T</sub>/R<sub>25</sub>. Knowing R<sub>25</sub> is 100K, we can compute the resistance for every temperature. 
 
 Example:<br/>
-Lets look at 100°C for EPCOS 8404 data table. We have a value of 6369 ohms nominal resistance  ([EPCOS G550 spec](http://www.datasheetarchive.com/dlmain/584155dc1d880e5bc29e6dc69e8edc48b45187/M/B57560G0104)):<br/>
+Lets look at 100°C for EPCOS 8404 data table. We have a value of 6369 ohms nominal resistance  ([EPCOS G550 spec](http://www.datasheetarchive.com/dlmain/584155dc1d880e5bc29e6dc69e8edc48b45187/M/B57560G0104)):<br/><br/>
 (In this example, R1 is not present; R2 = 4,7K)<br/>
 (4093 = ADC value range from 0 to 4092)<br/>
 
 R<sub>100</sub> = 6369 ohms <br/>
-
 U<sub>100</sub> = 4093 * R<sub>100</sub> / (R<sub>100</sub> + R2)<br/>
 U<sub>100</sub> = (4093 * 6369) / (6369 + 4700) = 2355<br/>
 U<sub>100</sub> = 2355 = 4 * 588 (rounded down) <br/>
