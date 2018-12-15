@@ -25,9 +25,9 @@ p = E * L<sub>diff</sub> / L<sub>ext</sub>
 
 with
 
-p = created preesure<br/>
-E = E-modulo of the filament<br/>
-L<sub>diff</sub> = Length of fileament pushed in - equivalent length printed<br/>
+p = created pressure  
+E = E-modulo of the filament  
+L<sub>diff</sub> = Length of filament pushed in - equivalent length printed  
 L<sub>ext</sub> = distance between filament driver and hot end melting zone.
 
 The hot end melts the filament and uses the pressure to push it out with the "desired" speed. A simple approximation of the math behind this is Bernoulli's principle:
@@ -36,15 +36,15 @@ v<sub>t</sub>²/2 + p<sub>t</sub>/rho + g*z<sub>t</sub> = v<sub>b</sub>²/2 + p<
 
 with
 
-v<sub>t</sub> = Filament speed at the top of the melting zone.<br/>
-p<sub>t</sub> = Pressure at the top = p from filament + air pressure.<br/>
-rho = Density of the filament.<br/>
-g = Gravity.<br/>
-z<sub>t</sub> = Height of the top of the melting zone.<br/>
-v<sub>b</sub> = Speed, the filament leaves the nozzle.<br/>
-p<sub>b</sub> = Pressure at the bottom = air pressure.<br/>
-z<sub>b</sub> = Height of the bottom.<br/>
-zeta = Friction constant.<br/>
+v<sub>t</sub> = Filament speed at the top of the melting zone.  
+p<sub>t</sub> = Pressure at the top = p from filament + air pressure.  
+rho = Density of the filament.  
+g = Gravity.  
+z<sub>t</sub> = Height of the top of the melting zone.  
+v<sub>b</sub> = Speed, the filament leaves the nozzle.  
+p<sub>b</sub> = Pressure at the bottom = air pressure.  
+z<sub>b</sub> = Height of the bottom.  
+zeta = Friction constant.  
 
 The term g * (z<sub>t</sub> - z<sub>b</sub>) can be omitted for most considerations. I call it the ooze term, because it numbers the gravity on the melted filament, which causes oozing. The simplified version can be reordered, so that we get
 
@@ -69,17 +69,17 @@ There are two reasons for the ooze. If we do not print, but the hot end is on, t
 
 A sample code:
 
-`M109 S170`<br/>
-`G90`<br/>
-`G28 X0 Y0 Z0`<br/>
-`G92 E0`<br/>
-`G1 Z0.38 F80`<br/>
-`G1 X100.0 E11 F600`<br/>
+`M109 S170`  
+`G90`  
+`G28 X0 Y0 Z0`  
+`G92 E0`  
+`G1 Z0.38 F80`  
+`G1 X100.0 E11 F600`  
 `G92 E0`
 
 ### Oozing during print
 
-The standard method, is to tell your G-Code generator to reatract the filament a few (2-3) millimeter for traveling moves and to push it back just before the next print move. If you have a filament driver with backslash, don't forget to tell that, too.
+The standard method, is to tell your G-Code generator to retract the filament a few (2-3) millimeter for traveling moves and to push it back just before the next print move. If you have a filament driver with backslash, don't forget to tell that, too.
 
 Since version 0.35, the firmware has its own ooze reduction system. See [[Ooze Preventions System]].
 
@@ -87,13 +87,13 @@ A second method is to use the advance method ([Matthew Roberts](http://reprap.or
 
 ## Trajectory smoothing
 
-Before I start on speed and acceleration, you should understand, how the firmware manages moves. Your print head and extruder are driven by stepper motors. They are ideal for positioning, because you can tell them to rotate a fixed amount. The most common used steppers need 200 full steps for a complete rotation. By controlic the magnetic field, the drivers are able to do 1/2 to 1/16th step resolution. This rotary precision combined with the gear give a fixed length, the head can be moved. Normal resolutions are 1/40 mm or 1/80 mm. Every position is always a multiple of this length. If the printer performs a move from point x0,y0,z0,e0 to x1,y1,z1,e1 it uses the Bresenham algorithm, depicted below.
+Before I start on speed and acceleration, you should understand, how the firmware manages moves. Your print head and extruder are driven by stepper motors. They are ideal for positioning, because you can tell them to rotate a fixed amount. The most common used steppers need 200 full steps for a complete rotation. By controlling the magnetic field, the drivers are able to do 1/2 to 1/16th step resolution. This rotary precision combined with the gear give a fixed length, the head can be moved. Normal resolutions are 1/40 mm or 1/80 mm. Every position is always a multiple of this length. If the printer performs a move from point x0,y0,z0,e0 to x1,y1,z1,e1 it uses the Bresenham algorithm, depicted below.
 
 ![Bresenham algorithm](https://github.com/repetier/Repetier-Firmware/raw/master/doc/images/bresenham.png)
 
 In the picture, you see a black grid. Each of these lines are multiple of the stepper resolution and possible positions. The blue line is the ideal move, we want your head to take. The algorithm takes the direction with the most steps needed as driving axis. Then for each position on this line, the optimal position of the three depending axis are computed and taken. This will result in the best approximation for this resolution.
 
-You can see, the timing for the driving axis es perfect. The driven axis is only updated at the primary axis updates, resulting in some imperfections. To reduce this jittering, the Repetier-Firmware takes half steps in the primary direction, if the speed is not too high (until 8000 Hz steprate for 16MHz CPU). That way, the driven axis are updated earlier, reducing the jittering. In the example above, the green dots show earlier updates. Depending on the angle, there max be more or less. You can disable this by setting
+You can see, the timing for the driving axis es perfect. The driven axis is only updated at the primary axis updates, resulting in some imperfections. To reduce this jittering, the Repetier-Firmware takes half steps in the primary direction, if the speed is not too high (until 8000 Hz steprate for 16MHz CPU). That way, the driven axis are updated earlier, reducing the jittering. In the example above, the green dots show earlier updates. Depending on the angle, their max be more or less. You can disable this by setting
 
 `#define MAX_HALFSTEP_INTERVAL 16000000`
 
@@ -101,11 +101,11 @@ Since there are no negative side effects, disabling is not encouraged.
 
 ## Initial speed
 
-Can we start a move with some inital speed? Physics says v = a * t, with a = acceleration and t = acceleration time. So no, we can't. But we do it anyway. In your configuration, you see a definition
+Can we start a move with some initial speed? Physics says v = a * t, with a = acceleration and t = acceleration time. So no, we can't. But we do it anyway. In your configuration, you see a definition
 
 `#define MAX_JERK 40.0`
 
-A waiting head is initalized with a speed of 50% MAX_JERK. We can't beat physics, but the timing belt and printer constructions is flexible to some extend. What happens is, that the abrupt move causes a shock and a sudden acceleration. The maximum inital speed is limited by the torque of the motor. If the shock is to harsh, your stepper will make some screaming sounds and stay at its place. For best results, we need a high inital speed. It increases print quality (for explanation see acceleration) and reduces print time. Problems with too high inital speeds are:
+A waiting head is initialized with a speed of 50% MAX_JERK. We can't beat physics, but the timing belt and printer constructions is flexible to some extend. What happens is, that the abrupt move causes a shock and a sudden acceleration. The maximum initial speed is limited by the torque of the motor. If the shock is too harsh, your stepper will make some screaming sounds and stay at its place. For best results, we need a high initial speed. It increases print quality (for explanation see acceleration) and reduces print time. Problems with too high initial speeds are:
 
 * Lost steps.
 * Timing belt may skip over your pulley tooth (=> put more tension on the belt).
@@ -115,17 +115,17 @@ A waiting head is initalized with a speed of 50% MAX_JERK. We can't beat physics
 
 ## Jerk constrain
 
-For two consecutive moves with a direction change, the problem is similar to the inital speed problem. If we keep a constant speed and change direction, the direction of the speed vector makes a sudden change. This is shown in the next picture.
+For two consecutive moves with a direction change, the problem is similar to the initial speed problem. If we keep a constant speed and change direction, the direction of the speed vector makes a sudden change. This is shown in the next picture.
 
 ![Jerk](https://github.com/repetier/Repetier-Firmware/raw/master/doc/images/jerk.png)
 
-Look at the red jerk vector, presenting the speed difference. Within this documentation, we call this vector jerk, also it is not the real jerk from physical definitions. The same thing as with the inital speed happens. A shock results in sudden accelerations in the new direction or the motors fail, if `MAX_JERK` is set to high.
+Look at the red jerk vector, presenting the speed difference. Within this documentation, we call this vector jerk, also it is not the real jerk from physical definitions. The same thing as with the initial speed happens. A shock results in sudden accelerations in the new direction or the motors fail, if `MAX_JERK` is set too high.
 
-What the firmware does is quite simple. For every corner, it computes the maximum allowed jerk vector and compares it with the jerk, we would have, if we keep our speed. If the jerk is to high, like in example 1, the speed for the corner is reduced to the maximum possible speed. 
+What the firmware does is quite simple. For every corner, it computes the maximum allowed jerk vector and compares it with the jerk, we would have, if we keep our speed. If the jerk is too high, like in example 1, the speed for the corner is reduced to the maximum possible speed. 
 
 ## Acceleration
 
-We want to print fast. We already know, the inital speed is limited to something like 10 - 20 mm/s. Of course we want 100 mm/s and more. We need to accelerate from our inital speed to the desired speed. For safety reasons, we also need to decelerate to inital speed at the end of your print move. That said, what are our limits?
+We want to print fast. We already know, the initial speed is limited to something like 10 - 20 mm/s. Of course we want 100 mm/s and more. We need to accelerate from our initial speed to the desired speed. For safety reasons, we also need to decelerate to initial speed at the end of your print move. That said, what are our limits?
 
 ### Needed force
 
@@ -139,13 +139,13 @@ a = Acceleration/Deceleration
 F = Motor force - friction forces
 m = moved mass (printer head, print bed)
 
-Lets take some numbers. Our stepper has 49Ncm holding torque. Lower voltage, rotation and substepping reduce this to, lets say 25Ncm (just a guess). For the mass we take 2kg. The motor has a 8 tooth pulley.
+Let's take some numbers. Our stepper has 49Ncm holding torque. Lower voltage, rotation and substepping reduce this to, let's say 25Ncm (just a guess). For the mass we take 2kg. The motor has a 8 tooth pulley.
 
-r<sub>pulley</sub> = 8*5mm/(2*3.1415) = 6.37 mm<br/>
-F = 250 Nmm / 6.37 mm = 39.2 N<br/>
+r<sub>pulley</sub> = 8*5mm/(2*3.1415) = 6.37 mm  
+F = 250 Nmm / 6.37 mm = 39.2 N  
 a = 39.2 N/2 kg = 19.6 m/s² = 19600 mm/s²
 
-Thats pretty high. Unfortunately, this value must be reduced. If we spend all our force on acceleration, there is no reserve for the jerks we have. High acceleration may also increase the risk of the timing belt slipping over ther pulley tooth. You can see this, if your print moves a multiple of 5mm at some time.
+Thats pretty high. Unfortunately, this value must be reduced. If we spend all our force on acceleration, there is no reserve for the jerks we have. High acceleration may also increase the risk of the timing belt slipping over their pulley tooth. You can see this, if your print moves a multiple of 5mm at some time.
 
 The distance needed to accelerate to a given speed is d = v^2 / (2*a). The following table shows some values:
 
@@ -162,10 +162,10 @@ The distance needed to accelerate to a given speed is d = v^2 / (2*a). The follo
 
 ### Print quality
 
-You may ask, why acceleration affects the print quality. The problem is our fileament. If the head speeds up, the bresenham algorithm will also speed up the filement driver. If you look at the bernoulli equations in the extruder section, you will see the nonlinear dependence on pressure. What happens is the following:
+You may ask, why acceleration affects the print quality. The problem is our filament. If the head speeds up, the Bresenham algorithm will also speed up the filament driver. If you look at the Bernoulli equations in the extruder section, you will see the nonlinear dependence on pressure. What happens is the following:
 
 * During acceleration, some of the steps meant to push filament outside the nozzle are used to increase the pressure. From the beginning to the end of the acceleration area, we get less filament as wanted, resulting in thinner walls.
-* During the next section with constant speed, the pressure stabalizes and the througput approches the correct amount, if the length is long enough.
+* During the next section with constant speed, the pressure stabilizes and the throughput approaches the correct amount, if the length is long enough.
 * During the deceleration, we have the reverse process. We need less pressure, so more filament is pushed through the nozzle. Especially at the end of the deceleration zone you will see larger blobs of plastic.
 
 To test the effects, I developed a special test. The following picture shows the path:
@@ -174,17 +174,17 @@ To test the effects, I developed a special test. The following picture shows the
 
 Normal slicing software will never create this path. To help you, I wrote a test case generator in my [Host software](https://github.com/repetier/Repetier-Host/wiki). A description, how to use the generator can be found [here](https://github.com/repetier/Repetier-Host/wiki/Test-generator).
 
-The number of steps needed for pressure are proportional to v². That known, what are our possebilities to increase print quality.
+The number of steps needed for pressure are proportional to v². That known, what are our possibilities to increase print quality.
 
-* Increase inital speed.
+* Increase initial speed.
 * Use pressure control for the extruder (see further down).
-* Reduce acceleration, leaving more time to accomodate to the new speed and distibute the error over a larger zone.
+* Reduce acceleration, leaving more time to accommodate to the new speed and distribute the error over a larger zone.
 * Reduce final speed. If we go from 10 to 80mm/s we need to increase the pressure with factor 64. Going from 20 to 60 mm just increases the pressure by a factor of 9.
 * Add path planning.
 
 Because the quality is only affected during print moves, you can different acceleration for print and travel moves.
 
-`#define MAX_ACCELERATION_UNITS_PER_SQ_SECOND {1000,1000,50,1000}`<br/> 
+`#define MAX_ACCELERATION_UNITS_PER_SQ_SECOND {1000,1000,50,1000}`   
 `#define MAX_TRAVEL_ACCELERATION_UNITS_PER_SQ_SECOND {1000,1000,50,1000}`
 
 
@@ -194,11 +194,11 @@ Acceleration is evil to our quality but necessary. So, what can we do? We need t
 
 ![Path planning](https://github.com/repetier/Repetier-Firmware/raw/master/doc/images/path_planning.png)
 
-So how does it work? If a new move is send, the firmware makes no assumtions on prior or future moves. Therefore the movement is constrained at the beginning and the end by the inital speed. Between these points, it will try to accelerate to the requested feedrate. If the move is long enough (>2 * acceleration distance) the target feedrate is reached, otherwise we get triangular speed share with a maximum between start and commanded feedrate. These precomputed moves are stored in a buffer.
+So how does it work? If a new move is send, the firmware makes no assumptions on prior or future moves. Therefore the movement is constrained at the beginning and the end by the initial speed. Between these points, it will try to accelerate to the requested feedrate. If the move is long enough (>2 * acceleration distance) the target feedrate is reached, otherwise we get triangular speed share with a maximum between start and commanded feedrate. These precomputed moves are stored in a buffer.
 
 For every new move stored, the path planning algorithm is called. It from right to left until it reaches a corner, where the maximum allowable speed is already reached, except the last two blocks. The last block is the one we currently print, no changes are allowed in that block. The second last may be needed any time, so it is also skipped for safety. With a buffer length of at least 16 moves, this is no real limitation for a real print. For every corner it checks the following:
 
-1. What is the maximum speed if the previous move accelerates until the corner and what is the maximum speed if we can decelerate the complete move. The lower value is taken for furter considerations.
+1. What is the maximum speed if the previous move accelerates until the corner and what is the maximum speed if we can decelerate the complete move. The lower value is taken for further considerations.
 2. Is the speed higher than any of the target feedrates, reduce speed to lowest target feedrate.
 3. Is the jerk higher than allowed? If yes, reduce speed, so maximum allowed jerk is reached.
 
@@ -212,7 +212,7 @@ No negative effects are known, so it is always turned on.
 
 ## Extruder pressure control
 
-In a post (see [here](http://reprap.org/pipermail/reprap-dev/2011-May/003323.html)) Matthew Roberts proposes to add additional steps to the extrude, to fix the changing pressure problem. This method is called the advance method, because it computes, how many staps the extruder hast to take in advance, to create the needed pressure.
+In a post (see [here](http://reprap.org/pipermail/reprap-dev/2011-May/003323.html)) Matthew Roberts proposes to add additional steps to the extrude, to fix the changing pressure problem. This method is called the advance method, because it computes, how many steps the extruder hast to take in advance, to create the needed pressure.
 
 From the extruder section, we already that
 
@@ -244,6 +244,6 @@ Note: Other firmwares may have another definition for k, because they pushed som
 
 To calibrate your k-value use the test case described in the acceleration section. Make L1 = 20mm and L2=60mm. Set the low speed to jerk/2 and the fast speed to your target printing speed like 60 mm/s or 80 mm/s. Start with a low k-value like 10 for the first print. Before your print, send a manual M232 command. This will show the maximum advance step used until now and reset this to 0. After the test print, call it again. Now, you know how much advance steps are needed for your final feedrate. If you think, you need to double the number, just double your k factor.
 
-Hint: If you have compiled Repetier-Firmware with EEPROM-support, you can see and change the k value withour recomplie using M205 and M206 or you use Repetier-Host, which has an editor for the EEPROM values and is needed for the test case, anyway.
+Hint: If you have compiled Repetier-Firmware with EEPROM-support, you can see and change the k value without recomplie using M205 and M206 or you use Repetier-Host, which has an editor for the EEPROM values and is needed for the test case, anyway.
 
-Will you get a perfect print with the best k-value? No you won't. If you take your caliper micrometer you will see the wall thickness change at different places. There seems to be a time shift, too, so the defects can only be reduced not removed. Try to balance the error on the accelerating and decelarting side, otherwise you end with a good acceleration and an even worse decelartion. In combination with the path planning, prints will look nonetheless good, because with your best settings the errors are not that great as in our test case. 
+Will you get a perfect print with the best k-value? No you won't. If you take your caliper micrometer you will see the wall thickness change at different places. There seems to be a time shift, too, so the defects can only be reduced not removed. Try to balance the error on the accelerating and decelerating side, otherwise you end with a good acceleration and an even worse deceleration. In combination with the path planning, prints will look nonetheless good, because with your best settings the errors are not that great as in our test case. 
